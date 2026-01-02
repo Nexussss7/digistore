@@ -1,0 +1,709 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="DIGISTORE - Sua loja completa de ebooks e SaaS. Produtos digitais profissionais para empreendedores.">
+    <title>DIGISTORE - Produtos Digitais Profissionais | Ebooks & SaaS</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-blue: #2563EB;
+            --primary-purple: #7C3AED;
+            --accent-orange: #F97316;
+            --dark: #1F2937;
+            --gray: #6B7280;
+            --light-gray: #F3F4F6;
+            --white: #FFFFFF;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            color: var(--dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* HEADER */
+        header {
+            background: var(--white);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        nav {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--primary-blue), var(--primary-purple));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 600;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary-blue);
+        }
+
+        /* HERO SECTION */
+        .hero {
+            background: linear-gradient(135deg, var(--primary-blue) 0%, var(--primary-purple) 100%);
+            color: var(--white);
+            padding: 120px 20px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg width="100" height="100" xmlns="http://www.w3.org/2000/svg"><circle cx="50" cy="50" r="2" fill="white" opacity="0.1"/></svg>');
+            opacity: 0.3;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero h1 {
+            font-size: 56px;
+            font-weight: 800;
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+
+        .hero p {
+            font-size: 22px;
+            margin-bottom: 40px;
+            opacity: 0.95;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 16px 40px;
+            border: none;
+            border-radius: 50px;
+            font-size: 18px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-primary {
+            background: var(--accent-orange);
+            color: var(--white);
+        }
+
+        .btn-primary:hover {
+            background: #EA580C;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(249, 115, 22, 0.3);
+        }
+
+        .btn-secondary {
+            background: var(--white);
+            color: var(--primary-blue);
+        }
+
+        .btn-secondary:hover {
+            background: var(--light-gray);
+            transform: translateY(-2px);
+        }
+
+        /* FEATURES SECTION */
+        .features {
+            padding: 100px 20px;
+            background: var(--white);
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-title h2 {
+            font-size: 42px;
+            font-weight: 800;
+            margin-bottom: 15px;
+            color: var(--dark);
+        }
+
+        .section-title p {
+            font-size: 18px;
+            color: var(--gray);
+        }
+
+        .feature-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+        }
+
+        .feature-card {
+            background: var(--white);
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+            transition: all 0.3s;
+            text-align: center;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.12);
+        }
+
+        .feature-icon {
+            font-size: 48px;
+            margin-bottom: 20px;
+        }
+
+        .feature-card h3 {
+            font-size: 24px;
+            margin-bottom: 15px;
+            color: var(--dark);
+        }
+
+        .feature-card p {
+            color: var(--gray);
+            line-height: 1.8;
+        }
+
+        /* PRODUCTS SECTION */
+        .products {
+            padding: 100px 20px;
+            background: var(--light-gray);
+        }
+
+        .product-tabs {
+            max-width: 1200px;
+            margin: 0 auto 40px;
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .tab-btn {
+            padding: 12px 30px;
+            background: var(--white);
+            border: 2px solid var(--primary-blue);
+            border-radius: 50px;
+            color: var(--primary-blue);
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .tab-btn.active,
+        .tab-btn:hover {
+            background: var(--primary-blue);
+            color: var(--white);
+        }
+
+        .product-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+        }
+
+        .product-card {
+            background: var(--white);
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+            transition: all 0.3s;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+        }
+
+        .product-image {
+            height: 200px;
+            background: linear-gradient(135deg, var(--primary-blue), var(--primary-purple));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 64px;
+        }
+
+        .product-content {
+            padding: 25px;
+        }
+
+        .product-content h3 {
+            font-size: 22px;
+            margin-bottom: 10px;
+            color: var(--dark);
+        }
+
+        .product-price {
+            font-size: 28px;
+            font-weight: 800;
+            color: var(--accent-orange);
+            margin-bottom: 15px;
+        }
+
+        .product-content p {
+            color: var(--gray);
+            margin-bottom: 20px;
+            line-height: 1.6;
+        }
+
+        .product-features {
+            list-style: none;
+            margin-bottom: 20px;
+        }
+
+        .product-features li {
+            padding: 8px 0;
+            color: var(--gray);
+            border-bottom: 1px solid var(--light-gray);
+        }
+
+        .product-features li:before {
+            content: '✓ ';
+            color: var(--primary-blue);
+            font-weight: bold;
+            margin-right: 8px;
+        }
+
+        /* TESTIMONIALS */
+        .testimonials {
+            padding: 100px 20px;
+            background: var(--white);
+        }
+
+        .testimonial-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+        }
+
+        .testimonial-card {
+            background: var(--light-gray);
+            padding: 35px;
+            border-radius: 15px;
+            border-left: 5px solid var(--primary-blue);
+        }
+
+        .testimonial-text {
+            font-style: italic;
+            color: var(--dark);
+            margin-bottom: 20px;
+            line-height: 1.8;
+        }
+
+        .testimonial-author {
+            font-weight: 700;
+            color: var(--primary-blue);
+        }
+
+        /* CTA SECTION */
+        .cta-section {
+            padding: 100px 20px;
+            background: linear-gradient(135deg, var(--primary-purple), var(--primary-blue));
+            color: var(--white);
+            text-align: center;
+        }
+
+        .cta-section h2 {
+            font-size: 42px;
+            font-weight: 800;
+            margin-bottom: 20px;
+        }
+
+        .cta-section p {
+            font-size: 20px;
+            margin-bottom: 40px;
+            opacity: 0.95;
+        }
+
+        /* FOOTER */
+        footer {
+            background: var(--dark);
+            color: var(--white);
+            padding: 60px 20px 30px;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-section h3 {
+            margin-bottom: 20px;
+            font-size: 20px;
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section ul li {
+            margin-bottom: 10px;
+        }
+
+        .footer-section a {
+            color: var(--gray);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-section a:hover {
+            color: var(--white);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            color: var(--gray);
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 36px;
+            }
+
+            .hero p {
+                font-size: 18px;
+            }
+
+            .section-title h2 {
+                font-size: 32px;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .cta-buttons {
+                flex-direction: column;
+            }
+
+            .btn {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- HEADER -->
+    <header>
+        <nav>
+            <div class="logo">🛍️ DIGISTORE</div>
+            <ul class="nav-links">
+                <li><a href="#produtos">Produtos</a></li>
+                <li><a href="#ebooks">Ebooks</a></li>
+                <li><a href="#saas">SaaS</a></li>
+                <li><a href="#depoimentos">Depoimentos</a></li>
+                <li><a href="#contato">Contato</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Seus Produtos Digitais, Nosso Sucesso</h1>
+            <p>Ebooks profissionais e ferramentas SaaS para impulsionar seu negócio digital. Tudo em um só lugar.</p>
+            <div class="cta-buttons">
+                <a href="#produtos" class="btn btn-primary">Ver Produtos</a>
+                <a href="#saas" class="btn btn-secondary">Conhecer SaaS</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- FEATURES SECTION -->
+    <section class="features">
+        <div class="section-title">
+            <h2>Por Que Escolher a DIGISTORE?</h2>
+            <p>Soluções completas para empreendedores digitais</p>
+        </div>
+        <div class="feature-grid">
+            <div class="feature-card">
+                <div class="feature-icon">📚</div>
+                <h3>Ebooks de Qualidade</h3>
+                <p>Conteúdo profissional criado por especialistas. Aprenda marketing, produtividade, finanças e muito mais.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🚀</div>
+                <h3>Ferramentas SaaS</h3>
+                <p>Plataformas completas para CRM, email marketing, landing pages e análise de dados.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">💰</div>
+                <h3>Preços Acessíveis</h3>
+                <p>Produtos digitais com excelente custo-benefício. Invista no seu crescimento sem quebrar o banco.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">⭐</div>
+                <h3>Suporte Dedicado</h3>
+                <p>Equipe pronta para ajudar você a ter sucesso com nossos produtos e ferramentas.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🔒</div>
+                <h3>100% Seguro</h3>
+                <p>Pagamentos protegidos e dados criptografados. Sua segurança é nossa prioridade.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">📈</div>
+                <h3>Resultados Comprovados</h3>
+                <p>Milhares de clientes satisfeitos transformando conhecimento em lucro.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- PRODUCTS SECTION -->
+    <section class="products" id="produtos">
+        <div class="section-title">
+            <h2>Nossos Produtos</h2>
+            <p>Escolha o que melhor se encaixa nas suas necessidades</p>
+        </div>
+        
+        <div class="product-tabs">
+            <button class="tab-btn active">Todos</button>
+            <button class="tab-btn">Ebooks</button>
+            <button class="tab-btn">SaaS</button>
+            <button class="tab-btn">Pacotes</button>
+        </div>
+
+        <div class="product-grid">
+            <!-- EBOOK 1 -->
+            <div class="product-card">
+                <div class="product-image">📱</div>
+                <div class="product-content">
+                    <h3>Marketing Digital para Iniciantes</h3>
+                    <div class="product-price">R$ 27,00</div>
+                    <p>Guia completo para começar no marketing digital com estratégias comprovadas.</p>
+                    <ul class="product-features">
+                        <li>120 páginas de conteúdo</li>
+                        <li>Templates prontos</li>
+                        <li>Estratégias passo a passo</li>
+                        <li>Acesso imediato</li>
+                    </ul>
+                    <a href="#" class="btn btn-primary" style="width: 100%;">Comprar Agora</a>
+                </div>
+            </div>
+
+            <!-- EBOOK 2 -->
+            <div class="product-card">
+                <div class="product-image">📝</div>
+                <div class="product-content">
+                    <h3>Como Criar e Vender Ebooks</h3>
+                    <div class="product-price">R$ 37,00</div>
+                    <p>Método completo para criar, lançar e vender ebooks lucrativos online.</p>
+                    <ul class="product-features">
+                        <li>150 páginas + Vídeos</li>
+                        <li>Escolha de nicho lucrativo</li>
+                        <li>Técnicas de escrita rápida</li>
+                        <li>Estratégias de lançamento</li>
+                    </ul>
+                    <a href="#" class="btn btn-primary" style="width: 100%;">Comprar Agora</a>
+                </div>
+            </div>
+
+            <!-- EBOOK 3 -->
+            <div class="product-card">
+                <div class="product-image">⏱️</div>
+                <div class="product-content">
+                    <h3>Produtividade Extrema</h3>
+                    <div class="product-price">R$ 19,90</div>
+                    <p>Técnicas comprovadas para aumentar sua produtividade em 300%.</p>
+                    <ul class="product-features">
+                        <li>80 páginas práticas</li>
+                        <li>Método GTD completo</li>
+                        <li>Planilhas e checklists</li>
+                        <li>Organize sua vida em 7 dias</li>
+                    </ul>
+                    <a href="#" class="btn btn-primary" style="width: 100%;">Comprar Agora</a>
+                </div>
+            </div>
+
+            <!-- SAAS 1 -->
+            <div class="product-card">
+                <div class="product-image">📊</div>
+                <div class="product-content">
+                    <h3>DIGISTORE CRM</h3>
+                    <div class="product-price">R$ 47/mês</div>
+                    <p>Sistema completo para gerenciar clientes e vendas automaticamente.</p>
+                    <ul class="product-features">
+                        <li>Cadastro ilimitado</li>
+                        <li>Automação de follow-up</li>
+                        <li>Relatórios de vendas</li>
+                        <li>Integração WhatsApp</li>
+                    </ul>
+                    <a href="#" class="btn btn-primary" style="width: 100%;">Testar Grátis</a>
+                </div>
+            </div>
+
+            <!-- SAAS 2 -->
+            <div class="product-card">
+                <div class="product-image">✉️</div>
+                <div class="product-content">
+                    <h3>DIGISTORE EMAIL</h3>
+                    <div class="product-price">R$ 37/mês</div>
+                    <p>Plataforma completa de email marketing com automações avançadas.</p>
+                    <ul class="product-features">
+                        <li>Editor drag-and-drop</li>
+                        <li>Templates profissionais</li>
+                        <li>Automações avançadas</li>
+                        <li>Análise de resultados</li>
+                    </ul>
+                    <a href="#" class="btn btn-primary" style="width: 100%;">Testar Grátis</a>
+                </div>
+            </div>
+
+            <!-- SAAS 3 -->
+            <div class="product-card">
+                <div class="product-image">🌐</div>
+                <div class="product-content">
+                    <h3>DIGISTORE LANDING</h3>
+                    <div class="product-price">R$ 27/mês</div>
+                    <p>Crie landing pages profissionais em minutos, sem código.</p>
+                    <ul class="product-features">
+                        <li>50+ templates prontos</li>
+                        <li>Editor visual intuitivo</li>
+                        <li>Otimizado para conversão</li>
+                        <li>Hospedagem inclusa</li>
+                    </ul>
+                    <a href="#" class="btn btn-primary" style="width: 100%;">Testar Grátis</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- TESTIMONIALS -->
+    <section class="testimonials" id="depoimentos">
+        <div class="section-title">
+            <h2>O Que Nossos Clientes Dizem</h2>
+            <p>Histórias reais de sucesso</p>
+        </div>
+        <div class="testimonial-grid">
+            <div class="testimonial-card">
+                <p class="testimonial-text">"Os ebooks da DIGISTORE transformaram meu negócio! Aprendi estratégias que realmente funcionam e já estou vendo resultados."</p>
+                <p class="testimonial-author">- Maria Silva, Empreendedora Digital</p>
+            </div>
+            <div class="testimonial-card">
+                <p class="testimonial-text">"O DIGISTORE CRM é incrível! Automatizei todo meu processo de vendas e aumentei minha produtividade em 200%."</p>
+                <p class="testimonial-author">- João Santos, Consultor</p>
+            </div>
+            <div class="testimonial-card">
+                <p class="testimonial-text">"Melhor investimento que fiz! Os produtos são de altíssima qualidade e o suporte é excepcional."</p>
+                <p class="testimonial-author">- Ana Costa, Freelancer</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA SECTION -->
+    <section class="cta-section" id="contato">
+        <h2>Pronto Para Começar?</h2>
+        <p>Junte-se a milhares de empreendedores que já estão transformando conhecimento em lucro</p>
+        <div class="cta-buttons">
+            <a href="#produtos" class="btn btn-primary">Ver Todos os Produtos</a>
+            <a href="mailto:contato@digistore.com" class="btn btn-secondary">Falar com Suporte</a>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>🛍️ DIGISTORE</h3>
+                <p>Seus produtos digitais, nosso sucesso. Transforme conhecimento em lucro.</p>
+            </div>
+            <div class="footer-section">
+                <h3>Produtos</h3>
+                <ul>
+                    <li><a href="#ebooks">Ebooks</a></li>
+                    <li><a href="#saas">Ferramentas SaaS</a></li>
+                    <li><a href="#pacotes">Pacotes</a></li>
+                    <li><a href="#novidades">Novidades</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Empresa</h3>
+                <ul>
+                    <li><a href="#sobre">Sobre Nós</a></li>
+                    <li><a href="#blog">Blog</a></li>
+                    <li><a href="#afiliados">Programa de Afiliados</a></li>
+                    <li><a href="#contato">Contato</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Suporte</h3>
+                <ul>
+                    <li><a href="#faq">FAQ</a></li>
+                    <li><a href="#tutoriais">Tutoriais</a></li>
+                    <li><a href="#politica">Política de Privacidade</a></li>
+                    <li><a href="#termos">Termos de Uso</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 DIGISTORE. Todos os direitos reservados. | Desenvolvido com ❤️ para empreendedores digitais</p>
+        </div>
+    </footer>
+</body>
+</html>

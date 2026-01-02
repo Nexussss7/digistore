@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Ebooks profissionais sobre marketing digital, produtividade, finanças e mais. Aprenda com especialistas.">
+    <title>Ebooks Profissionais - DIGISTORE</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root {
+            --primary-blue: #2563EB;
+            --primary-purple: #7C3AED;
+            --accent-orange: #F97316;
+            --dark: #1F2937;
+            --gray: #6B7280;
+            --light-gray: #F3F4F6;
+            --white: #FFFFFF;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            color: var(--dark);
+            line-height: 1.6;
+        }
+        header {
+            background: var(--white);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        nav {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .logo {
+            font-size: 28px;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--primary-blue), var(--primary-purple));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-decoration: none;
+        }
+        .nav-links {
+            display: flex;
+            gap: 30px;
+            list-style: none;
+        }
+        .nav-links a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 600;
+            transition: color 0.3s;
+        }
+        .nav-links a:hover { color: var(--primary-blue); }
+        .page-header {
+            background: linear-gradient(135deg, var(--primary-blue), var(--primary-purple));
+            color: var(--white);
+            padding: 80px 20px;
+            text-align: center;
+        }
+        .page-header h1 {
+            font-size: 48px;
+            margin-bottom: 15px;
+        }
+        .page-header p {
+            font-size: 20px;
+            opacity: 0.95;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 80px 20px;
+        }
+        .filter-section {
+            margin-bottom: 40px;
+            text-align: center;
+        }
+        .filter-btn {
+            padding: 12px 30px;
+            margin: 5px;
+            background: var(--white);
+            border: 2px solid var(--primary-blue);
+            border-radius: 50px;
+            color: var(--primary-blue);
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        .filter-btn:hover, .filter-btn.active {
+            background: var(--primary-blue);
+            color: var(--white);
+        }
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 30px;
+        }
+        .product-card {
+            background: var(--white);
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+            transition: all 0.3s;
+        }
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+        }
+        .product-header {
+            height: 220px;
+            background: linear-gradient(135deg, var(--primary-blue), var(--primary-purple));
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            padding: 20px;
+        }
+        .product-icon {
+            font-size: 72px;
+            margin-bottom: 15px;
+        }
+        .product-category {
+            background: rgba(255,255,255,0.2);
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        .product-body {
+            padding: 30px;
+        }
+        .product-title {
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 10px;
+            color: var(--dark);
+        }
+        .product-price {
+            font-size: 32px;
+            font-weight: 800;
+            color: var(--accent-orange);
+            margin-bottom: 15px;
+        }
+        .product-description {
+            color: var(--gray);
+            margin-bottom: 20px;
+            line-height: 1.8;
+        }
+        .product-features {
+            list-style: none;
+            margin-bottom: 25px;
+        }
+        .product-features li {
+            padding: 10px 0;
+            color: var(--gray);
+            border-bottom: 1px solid var(--light-gray);
+        }
+        .product-features li:before {
+            content: '✓ ';
+            color: var(--primary-blue);
+            font-weight: bold;
+            margin-right: 10px;
+        }
+        .product-meta {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 20px;
+            font-size: 14px;
+            color: var(--gray);
+        }
+        .btn {
+            display: block;
+            width: 100%;
+            padding: 16px;
+            background: var(--accent-orange);
+            color: var(--white);
+            border: none;
+            border-radius: 50px;
+            font-size: 18px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-align: center;
+            text-decoration: none;
+        }
+        .btn:hover {
+            background: #EA580C;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(249, 115, 22, 0.3);
+        }
+        .guarantee {
+            background: var(--light-gray);
+            padding: 60px 20px;
+            text-align: center;
+        }
+        .guarantee h2 {
+            font-size: 36px;
+            margin-bottom: 20px;
+            color: var(--dark);
+        }
+        .guarantee p {
+            font-size: 18px;
+            color: var(--gray);
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        @media (max-width: 768px) {
+            .page-header h1 { font-size: 32px; }
+            .products-grid { grid-template-columns: 1fr; }
+            .nav-links { display: none; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <a href="index.html" class="logo">🛍️ DIGISTORE</a>
+            <ul class="nav-links">
+                <li><a href="index.html">Início</a></li>
+                <li><a href="produtos-ebooks.html">Ebooks</a></li>
+                <li><a href="produtos-saas.html">SaaS</a></li>
+                <li><a href="#contato">Contato</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <div class="page-header">
+        <h1>📚 Ebooks Profissionais</h1>
+        <p>Conhecimento de qualidade para transformar seu negócio</p>
+    </div>
+
+    <div class="container">
+        <div class="filter-section">
+            <button class="filter-btn active">Todos</button>
+            <button class="filter-btn">Marketing</button>
+            <button class="filter-btn">Produtividade</button>
+            <button class="filter-btn">Finanças</button>
+            <button class="filter-btn">Negócios</button>
+        </div>
+
+        <div class="products-grid">
+            <!-- EBOOK 1 -->
+            <div class="product-card">
+                <div class="product-header">
+                    <div class="product-icon">📱</div>
+                    <div class="product-category">MARKETING</div>
+                </div>
+                <div class="product-body">
+                    <h2 class="product-title">Marketing Digital para Iniciantes</h2>
+                    <div class="product-price">R$ 27,00</div>
+                    <div class="product-meta">
+                        <span>📖 120 páginas</span>
+                        <span>⭐ 4.9/5 (234 avaliações)</span>
+                    </div>
+                    <p class="product-description">
+                        Guia completo para começar no marketing digital, com estratégias comprovadas de redes sociais, SEO e tráfego orgânico.
+                    </p>
+                    <ul class="product-features">
+                        <li>Aprenda a divulgar sem gastar</li>
+                        <li>Estratégias passo a passo</li>
+                        <li>Exemplos práticos reais</li>
+                        <li>Templates prontos para usar</li>
+                        <li>Acesso imediato após pagamento</li>
+                    </ul>
+                    <a href="#" class="btn">Comprar Agora</a>
+                </div>
+            </div>
+
+            <!-- EBOOK 2 -->
+            <div class="product-card">
+                <div class="product-header">
+                    <div class="product-icon">📝</div>
+                    <div class="product-category">NEGÓCIOS</div>
+                </div>
+                <div class="product-body">
+                    <h2 class="product-title">Como Criar e Vender Ebooks Lucrativos</h2>
+                    <div class="product-price">R$ 37,00</div>
+                    <div class="product-meta">
+                        <span>📖 150 páginas</span>
+                        <span>⭐ 5.0/5 (189 avaliações)</span>
+                    </div>
+                    <p class="product-description">
+                        Método completo para criar, lançar e vender ebooks online, mesmo sem experiência prévia.
+                    </p>
+                    <ul class="product-features">
+                        <li>Escolha de nicho lucrativo</li>
+                        <li>Técnicas de escrita rápida</li>
+                        <li>Design profissional sem designer</li>
+                        <li>Estratégias de lançamento</li>
+                        <li>Bônus: Vídeos explicativos</li>
+                    </ul>
+                    <a href="#" class="btn">Comprar Agora</a>
+                </div>
+            </div>
+
+            <!-- EBOOK 3 -->
+            <div class="product-card">
+                <div class="product-header">
+                    <div class="product-icon">⏱️</div>
+                    <div class="product-category">PRODUTIVIDADE</div>
+                </div>
+                <div class="product-body">
+                    <h2 class="product-title">Produtividade Extrema - Método GTD</h2>
+                    <div class="product-price">R$ 19,90</div>
+                    <div class="product-meta">
+                        <span>📖 80 páginas</span>
+                        <span>⭐ 4.8/5 (312 avaliações)</span>
+                    </div>
+                    <p class="product-description">
+                        Técnicas comprovadas para aumentar sua produtividade em 300% usando o método Getting Things Done.
+                    </p>
+                    <ul class="product-features">
+                        <li>Organize sua vida em 7 dias</li>
+                        <li>Elimine procrastinação</li>
+                        <li>Aumente foco e concentração</li>
+                        <li>Planilhas e checklists inclusos</li>
+                        <li>Método testado e aprovado</li>
+                    </ul>
+                    <a href="#" class="btn">Comprar Agora</a>
+                </div>
+            </div>
+
+            <!-- EBOOK 4 -->
+            <div class="product-card">
+                <div class="product-header">
+                    <div class="product-icon">💰</div>
+                    <div class="product-category">FINANÇAS</div>
+                </div>
+                <div class="product-body">
+                    <h2 class="product-title">Finanças Pessoais - Do Zero à Liberdade</h2>
+                    <div class="product-price">R$ 29,90</div>
+                    <div class="product-meta">
+                        <span>📖 100 páginas</span>
+                        <span>⭐ 4.9/5 (267 avaliações)</span>
+                    </div>
+                    <p class="product-description">
+                        Guia prático para organizar suas finanças, sair das dívidas e começar a investir com segurança.
+                    </p>
+                    <ul class="product-features">
+                        <li>Método de orçamento simples</li>
+                        <li>Estratégias para sair das dívidas</li>
+                        <li>Introdução a investimentos</li>
+                        <li>Planilhas Excel automáticas</li>
+                        <li>Calculadoras financeiras</li>
+                    </ul>
+                    <a href="#" class="btn">Comprar Agora</a>
+                </div>
+            </div>
+
+            <!-- EBOOK 5 -->
+            <div class="product-card">
+                <div class="product-header">
+                    <div class="product-icon">📸</div>
+                    <div class="product-category">MARKETING</div>
+                </div>
+                <div class="product-body">
+                    <h2 class="product-title">Instagram para Negócios - Guia 2026</h2>
+                    <div class="product-price">R$ 24,90</div>
+                    <div class="product-meta">
+                        <span>📖 90 páginas</span>
+                        <span>⭐ 5.0/5 (421 avaliações)</span>
+                    </div>
+                    <p class="product-description">
+                        Estratégias atualizadas para crescer no Instagram e vender mais em 2026 com as últimas tendências.
+                    </p>
+                    <ul class="product-features">
+                        <li>Algoritmo do Instagram explicado</li>
+                        <li>Como criar conteúdo viral</li>
+                        <li>Reels que vendem</li>
+                        <li>Stories que convertem</li>
+                        <li>Estratégias de crescimento orgânico</li>
+                    </ul>
+                    <a href="#" class="btn">Comprar Agora</a>
+                </div>
+            </div>
+
+            <!-- EBOOK 6 -->
+            <div class="product-card">
+                <div class="product-header">
+                    <div class="product-icon">🚀</div>
+                    <div class="product-category">NEGÓCIOS</div>
+                </div>
+                <div class="product-body">
+                    <h2 class="product-title">Empreendedorismo Digital do Zero</h2>
+                    <div class="product-price">R$ 34,90</div>
+                    <div class="product-meta">
+                        <span>📖 130 páginas</span>
+                        <span>⭐ 4.9/5 (198 avaliações)</span>
+                    </div>
+                    <p class="product-description">
+                        Tudo que você precisa saber para começar seu negócio digital do zero e alcançar a liberdade financeira.
+                    </p>
+                    <ul class="product-features">
+                        <li>Validação de ideias de negócio</li>
+                        <li>Modelos de negócio digitais</li>
+                        <li>Como encontrar seu nicho</li>
+                        <li>Estratégias de monetização</li>
+                        <li>Casos de sucesso reais</li>
+                    </ul>
+                    <a href="#" class="btn">Comprar Agora</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="guarantee">
+        <h2>🛡️ Garantia de 7 Dias</h2>
+        <p>
+            Todos os nossos ebooks têm garantia incondicional de 7 dias. Se você não ficar satisfeito por qualquer motivo, 
+            devolvemos 100% do seu dinheiro, sem perguntas. Seu sucesso é nossa prioridade!
+        </p>
+    </div>
+</body>
+</html>

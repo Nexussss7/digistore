@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sobre Nós - DIGISTORE</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root {
+            --primary-blue: #2563EB;
+            --primary-purple: #7C3AED;
+            --accent-orange: #F97316;
+            --dark: #1F2937;
+            --gray: #6B7280;
+            --light-gray: #F3F4F6;
+            --white: #FFFFFF;
+        }
+        body { font-family: 'Inter', sans-serif; color: var(--dark); line-height: 1.6; }
+        header { background: var(--white); box-shadow: 0 2px 10px rgba(0,0,0,0.05); position: sticky; top: 0; z-index: 1000; }
+        nav { max-width: 1200px; margin: 0 auto; padding: 20px; display: flex; justify-content: space-between; align-items: center; }
+        .logo { font-size: 28px; font-weight: 800; background: linear-gradient(135deg, var(--primary-blue), var(--primary-purple)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; text-decoration: none; }
+        .nav-links { display: flex; gap: 30px; list-style: none; }
+        .nav-links a { text-decoration: none; color: var(--dark); font-weight: 600; transition: color 0.3s; }
+        .nav-links a:hover { color: var(--primary-blue); }
+        .hero { background: linear-gradient(135deg, var(--primary-blue), var(--primary-purple)); color: var(--white); padding: 100px 20px; text-align: center; }
+        .hero h1 { font-size: 56px; margin-bottom: 20px; }
+        .hero p { font-size: 22px; opacity: 0.95; max-width: 700px; margin: 0 auto; }
+        .container { max-width: 1200px; margin: 0 auto; padding: 80px 20px; }
+        .section { margin-bottom: 80px; }
+        .section h2 { font-size: 36px; margin-bottom: 20px; text-align: center; }
+        .section p { font-size: 18px; color: var(--gray); text-align: center; max-width: 800px; margin: 0 auto 40px; }
+        .values-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; }
+        .value-card { background: var(--white); padding: 40px; border-radius: 15px; box-shadow: 0 5px 20px rgba(0,0,0,0.08); text-align: center; transition: all 0.3s; }
+        .value-card:hover { transform: translateY(-5px); box-shadow: 0 15px 40px rgba(0,0,0,0.12); }
+        .value-icon { font-size: 56px; margin-bottom: 20px; }
+        .value-card h3 { font-size: 24px; margin-bottom: 15px; }
+        .value-card p { color: var(--gray); font-size: 16px; }
+        .stats { background: var(--light-gray); padding: 60px 20px; text-align: center; }
+        .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 40px; max-width: 1000px; margin: 0 auto; }
+        .stat-item { }
+        .stat-number { font-size: 48px; font-weight: 800; color: var(--primary-blue); margin-bottom: 10px; }
+        .stat-label { font-size: 16px; color: var(--gray); }
+        .timeline { max-width: 800px; margin: 0 auto; }
+        .timeline-item { display: flex; gap: 30px; margin-bottom: 40px; }
+        .timeline-date { min-width: 100px; font-weight: 700; color: var(--primary-blue); font-size: 18px; }
+        .timeline-content { flex: 1; }
+        .timeline-content h3 { font-size: 20px; margin-bottom: 10px; }
+        .timeline-content p { color: var(--gray); }
+        .cta-section { background: linear-gradient(135deg, var(--primary-purple), var(--primary-blue)); color: var(--white); padding: 80px 20px; text-align: center; }
+        .cta-section h2 { font-size: 42px; margin-bottom: 20px; }
+        .cta-section p { font-size: 20px; margin-bottom: 40px; opacity: 0.95; }
+        .btn { display: inline-block; padding: 16px 40px; background: var(--accent-orange); color: var(--white); text-decoration: none; border-radius: 50px; font-weight: 700; font-size: 18px; transition: all 0.3s; }
+        .btn:hover { background: #EA580C; transform: translateY(-2px); box-shadow: 0 10px 25px rgba(249, 115, 22, 0.3); }
+        @media (max-width: 768px) { .hero h1 { font-size: 36px; } .nav-links { display: none; } .timeline-item { flex-direction: column; gap: 10px; } }
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <a href="index.html" class="logo">🛍️ DIGISTORE</a>
+            <ul class="nav-links">
+                <li><a href="index.html">Início</a></li>
+                <li><a href="produtos-ebooks.html">Ebooks</a></li>
+                <li><a href="produtos-saas.html">SaaS</a></li>
+                <li><a href="sobre.html">Sobre</a></li>
+                <li><a href="contato.html">Contato</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <div class="hero">
+        <h1>Sobre a DIGISTORE</h1>
+        <p>Transformando conhecimento em oportunidades. Ajudamos empreendedores digitais a alcançarem seus objetivos com produtos e ferramentas de qualidade.</p>
+    </div>
+
+    <div class="container">
+        <div class="section">
+            <h2>Nossa Missão</h2>
+            <p>
+                Democratizar o acesso a produtos digitais de qualidade e ferramentas profissionais, 
+                permitindo que qualquer pessoa possa começar e crescer seu negócio online, 
+                independentemente do orçamento ou experiência técnica.
+            </p>
+        </div>
+
+        <div class="section">
+            <h2>Nossos Valores</h2>
+            <div class="values-grid">
+                <div class="value-card">
+                    <div class="value-icon">🎯</div>
+                    <h3>Qualidade</h3>
+                    <p>Todos os nossos produtos são criados com cuidado e atenção aos detalhes para entregar o máximo valor.</p>
+                </div>
+                <div class="value-card">
+                    <div class="value-icon">🚀</div>
+                    <h3>Inovação</h3>
+                    <p>Estamos sempre buscando novas formas de ajudar nossos clientes a terem sucesso no mundo digital.</p>
+                </div>
+                <div class="value-card">
+                    <div class="value-icon">🤝</div>
+                    <h3>Transparência</h3>
+                    <p>Acreditamos em relacionamentos honestos e transparentes com nossos clientes e parceiros.</p>
+                </div>
+                <div class="value-card">
+                    <div class="value-icon">💪</div>
+                    <h3>Empoderamento</h3>
+                    <p>Capacitamos empreendedores com conhecimento e ferramentas para alcançarem seus sonhos.</p>
+                </div>
+                <div class="value-card">
+                    <div class="value-icon">❤️</div>
+                    <h3>Suporte</h3>
+                    <p>Estamos sempre disponíveis para ajudar nossos clientes em cada etapa da jornada.</p>
+                </div>
+                <div class="value-card">
+                    <div class="value-icon">🌱</div>
+                    <h3>Crescimento</h3>
+                    <p>Acreditamos no crescimento contínuo, tanto nosso quanto de nossos clientes.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="stats">
+        <div class="stats-grid">
+            <div class="stat-item">
+                <div class="stat-number">1000+</div>
+                <div class="stat-label">Clientes Satisfeitos</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">10+</div>
+                <div class="stat-label">Produtos Digitais</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">98%</div>
+                <div class="stat-label">Taxa de Satisfação</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">24/7</div>
+                <div class="stat-label">Suporte Disponível</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="section">
+            <h2>Nossa História</h2>
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-date">2025</div>
+                    <div class="timeline-content">
+                        <h3>O Começo</h3>
+                        <p>
+                            A DIGISTORE nasceu da necessidade de democratizar o acesso a produtos digitais de qualidade. 
+                            Começamos com um objetivo simples: ajudar empreendedores a começarem seus negócios online.
+                        </p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-date">2026</div>
+                    <div class="timeline-content">
+                        <h3>Expansão</h3>
+                        <p>
+                            Lançamos nossa linha de ferramentas SaaS, oferecendo soluções completas para gestão de negócios digitais. 
+                            Alcançamos a marca de 1.000 clientes satisfeitos.
+                        </p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-date">Hoje</div>
+                    <div class="timeline-content">
+                        <h3>Crescimento Contínuo</h3>
+                        <p>
+                            Continuamos inovando e criando novos produtos. Nossa comunidade cresce a cada dia, 
+                            e estamos comprometidos em ser a melhor plataforma de produtos digitais do Brasil.
+                        </p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-date">Futuro</div>
+                    <div class="timeline-content">
+                        <h3>Visão</h3>
+                        <p>
+                            Nosso objetivo é impactar 100.000 empreendedores nos próximos anos, 
+                            oferecendo as melhores ferramentas e conhecimento para o sucesso digital.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>Por Que Escolher a DIGISTORE?</h2>
+            <div style="max-width: 800px; margin: 0 auto; text-align: left;">
+                <div style="margin-bottom: 30px;">
+                    <h3 style="font-size: 22px; margin-bottom: 10px; color: var(--primary-blue);">✅ Produtos de Qualidade</h3>
+                    <p style="color: var(--gray);">Cada produto é cuidadosamente criado e testado para garantir que você receba o melhor conteúdo possível.</p>
+                </div>
+                <div style="margin-bottom: 30px;">
+                    <h3 style="font-size: 22px; margin-bottom: 10px; color: var(--primary-blue);">✅ Preços Justos</h3>
+                    <p style="color: var(--gray);">Acreditamos que conhecimento de qualidade deve ser acessível. Por isso, mantemos preços justos e competitivos.</p>
+                </div>
+                <div style="margin-bottom: 30px;">
+                    <h3 style="font-size: 22px; margin-bottom: 10px; color: var(--primary-blue);">✅ Suporte Dedicado</h3>
+                    <p style="color: var(--gray);">Nossa equipe está sempre pronta para ajudar você. Respondemos todas as dúvidas em até 24 horas.</p>
+                </div>
+                <div style="margin-bottom: 30px;">
+                    <h3 style="font-size: 22px; margin-bottom: 10px; color: var(--primary-blue);">✅ Garantia de Satisfação</h3>
+                    <p style="color: var(--gray);">Todos os produtos têm garantia de 7 dias. Se não ficar satisfeito, devolvemos 100% do seu dinheiro.</p>
+                </div>
+                <div style="margin-bottom: 30px;">
+                    <h3 style="font-size: 22px; margin-bottom: 10px; color: var(--primary-blue);">✅ Atualizações Gratuitas</h3>
+                    <p style="color: var(--gray);">Quando atualizamos nossos produtos, você recebe as novas versões gratuitamente.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="cta-section">
+        <h2>Pronto Para Começar?</h2>
+        <p>Junte-se a milhares de empreendedores que já estão transformando conhecimento em lucro</p>
+        <a href="produtos-ebooks.html" class="btn">Ver Nossos Produtos</a>
+    </div>
+</body>
+</html>

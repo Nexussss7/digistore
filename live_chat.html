@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chat ao Vivo - VENDEXA</title>
+    <style>
+        .chat-widget { position: fixed; bottom: 20px; right: 20px; z-index: 9999; }
+        .chat-button { width: 60px; height: 60px; border-radius: 50%; background: #667eea; color: white; border: none; cursor: pointer; box-shadow: 0 4px 12px rgba(0,0,0,0.3); font-size: 24px; }
+        .chat-window { display: none; position: fixed; bottom: 90px; right: 20px; width: 350px; height: 500px; background: white; border-radius: 10px; box-shadow: 0 4px 20px rgba(0,0,0,0.3); flex-direction: column; }
+        .chat-window.open { display: flex; }
+        .chat-header { background: #667eea; color: white; padding: 15px; border-radius: 10px 10px 0 0; }
+        .chat-messages { flex: 1; padding: 15px; overflow-y: auto; }
+        .message { margin: 10px 0; padding: 10px; border-radius: 8px; max-width: 80%; }
+        .message.user { background: #667eea; color: white; margin-left: auto; }
+        .message.agent { background: #f0f0f0; }
+        .chat-input { display: flex; padding: 10px; border-top: 1px solid #ddd; }
+        .chat-input input { flex: 1; padding: 10px; border: 1px solid #ddd; border-radius: 5px; }
+        .chat-input button { margin-left: 10px; padding: 10px 20px; background: #667eea; color: white; border: none; border-radius: 5px; cursor: pointer; }
+    </style>
+</head>
+<body>
+    <div class="chat-widget">
+        <button class="chat-button" onclick="toggleChat()">💬</button>
+        <div class="chat-window" id="chatWindow">
+            <div class="chat-header">
+                <h3 style="margin:0;">Chat ao Vivo</h3>
+                <small>Respondemos em segundos</small>
+            </div>
+            <div class="chat-messages" id="messages">
+                <div class="message agent">Olá! Como posso ajudar você hoje?</div>
+            </div>
+            <div class="chat-input">
+                <input type="text" id="messageInput" placeholder="Digite sua mensagem..." onkeypress="if(event.key==='Enter') sendMessage()">
+                <button onclick="sendMessage()">Enviar</button>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        function toggleChat() {
+            document.getElementById('chatWindow').classList.toggle('open');
+        }
+        
+        function sendMessage() {
+            const input = document.getElementById('messageInput');
+            const message = input.value.trim();
+            if (!message) return;
+            
+            const messagesDiv = document.getElementById('messages');
+            messagesDiv.innerHTML += `<div class="message user">${message}</div>`;
+            input.value = '';
+            
+            // Simular resposta automática
+            setTimeout(() => {
+                messagesDiv.innerHTML += `<div class="message agent">Obrigado pela mensagem! Um agente responderá em breve.</div>`;
+                messagesDiv.scrollTop = messagesDiv.scrollHeight;
+            }, 1000);
+            
+            messagesDiv.scrollTop = messagesDiv.scrollHeight;
+        }
+    </script>
+</body>
+</html>

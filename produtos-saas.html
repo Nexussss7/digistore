@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Ferramentas SaaS profissionais para automatizar seu negócio. CRM, Email Marketing e mais.">
+    <title>Ferramentas SaaS - DIGISTORE</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root {
+            --primary-blue: #2563EB;
+            --primary-purple: #7C3AED;
+            --accent-orange: #F97316;
+            --dark: #1F2937;
+            --gray: #6B7280;
+            --light-gray: #F3F4F6;
+            --white: #FFFFFF;
+        }
+        body { font-family: 'Inter', sans-serif; color: var(--dark); line-height: 1.6; }
+        header { background: var(--white); box-shadow: 0 2px 10px rgba(0,0,0,0.05); position: sticky; top: 0; z-index: 1000; }
+        nav { max-width: 1200px; margin: 0 auto; padding: 20px; display: flex; justify-content: space-between; align-items: center; }
+        .logo { font-size: 28px; font-weight: 800; background: linear-gradient(135deg, var(--primary-blue), var(--primary-purple)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; text-decoration: none; }
+        .nav-links { display: flex; gap: 30px; list-style: none; }
+        .nav-links a { text-decoration: none; color: var(--dark); font-weight: 600; transition: color 0.3s; }
+        .nav-links a:hover { color: var(--primary-blue); }
+        .page-header { background: linear-gradient(135deg, var(--primary-purple), var(--primary-blue)); color: var(--white); padding: 80px 20px; text-align: center; }
+        .page-header h1 { font-size: 48px; margin-bottom: 15px; }
+        .page-header p { font-size: 20px; opacity: 0.95; }
+        .container { max-width: 1200px; margin: 0 auto; padding: 80px 20px; }
+        .products-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(380px, 1fr)); gap: 40px; }
+        .saas-card { background: var(--white); border-radius: 20px; overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,0.1); transition: all 0.3s; border: 3px solid transparent; }
+        .saas-card:hover { transform: translateY(-10px); box-shadow: 0 20px 50px rgba(0,0,0,0.15); border-color: var(--primary-blue); }
+        .saas-header { padding: 40px; background: linear-gradient(135deg, var(--primary-blue), var(--primary-purple)); color: var(--white); text-align: center; }
+        .saas-icon { font-size: 64px; margin-bottom: 15px; }
+        .saas-title { font-size: 28px; font-weight: 800; margin-bottom: 10px; }
+        .saas-subtitle { opacity: 0.9; font-size: 16px; }
+        .saas-body { padding: 40px; }
+        .pricing { text-align: center; margin-bottom: 30px; }
+        .price-tag { font-size: 48px; font-weight: 800; color: var(--accent-orange); margin-bottom: 5px; }
+        .price-period { color: var(--gray); font-size: 16px; }
+        .free-trial { background: #10B981; color: var(--white); padding: 10px 20px; border-radius: 50px; display: inline-block; margin-bottom: 20px; font-weight: 700; font-size: 14px; }
+        .saas-description { color: var(--gray); margin-bottom: 30px; line-height: 1.8; text-align: center; }
+        .features-list { list-style: none; margin-bottom: 30px; }
+        .features-list li { padding: 12px 0; color: var(--dark); border-bottom: 1px solid var(--light-gray); font-weight: 500; }
+        .features-list li:before { content: '✓ '; color: var(--primary-blue); font-weight: bold; margin-right: 10px; font-size: 18px; }
+        .btn { display: block; width: 100%; padding: 18px; background: var(--accent-orange); color: var(--white); border: none; border-radius: 50px; font-size: 18px; font-weight: 700; cursor: pointer; transition: all 0.3s; text-align: center; text-decoration: none; }
+        .btn:hover { background: #EA580C; transform: translateY(-2px); box-shadow: 0 10px 25px rgba(249, 115, 22, 0.3); }
+        .btn-secondary { background: var(--white); color: var(--primary-blue); border: 2px solid var(--primary-blue); margin-top: 10px; }
+        .btn-secondary:hover { background: var(--primary-blue); color: var(--white); }
+        .comparison { background: var(--light-gray); padding: 80px 20px; }
+        .comparison h2 { text-align: center; font-size: 36px; margin-bottom: 50px; }
+        .comparison-table { max-width: 1000px; margin: 0 auto; background: var(--white); border-radius: 15px; overflow: hidden; box-shadow: 0 5px 20px rgba(0,0,0,0.08); }
+        @media (max-width: 768px) { .page-header h1 { font-size: 32px; } .products-grid { grid-template-columns: 1fr; } .nav-links { display: none; } }
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <a href="index.html" class="logo">🛍️ DIGISTORE</a>
+            <ul class="nav-links">
+                <li><a href="index.html">Início</a></li>
+                <li><a href="produtos-ebooks.html">Ebooks</a></li>
+                <li><a href="produtos-saas.html">SaaS</a></li>
+                <li><a href="#contato">Contato</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <div class="page-header">
+        <h1>🚀 Ferramentas SaaS Profissionais</h1>
+        <p>Automatize seu negócio e aumente suas vendas</p>
+    </div>
+
+    <div class="container">
+        <div class="products-grid">
+            <!-- DIGISTORE CRM -->
+            <div class="saas-card">
+                <div class="saas-header">
+                    <div class="saas-icon">📊</div>
+                    <h2 class="saas-title">DIGISTORE CRM</h2>
+                    <p class="saas-subtitle">Gestão Completa de Clientes</p>
+                </div>
+                <div class="saas-body">
+                    <div class="pricing">
+                        <div class="free-trial">✨ 7 DIAS GRÁTIS</div>
+                        <div class="price-tag">GRÁTIS</div>
+                        <div class="price-period">Versão Beta - Tempo Limitado</div>
+                    </div>
+                    <p class="saas-description">
+                        Sistema completo para gerenciar seus clientes, leads e vendas em um só lugar. Automatize follow-ups e nunca perca uma oportunidade.
+                    </p>
+                    <ul class="features-list">
+                        <li>Cadastro ilimitado de clientes</li>
+                        <li>Automação de follow-up com IA</li>
+                        <li>Dashboard em tempo real</li>
+                        <li>Relatórios de vendas</li>
+                        <li>Integração com WhatsApp</li>
+                        <li>Scoring automático de leads</li>
+                        <li>Suporte por email</li>
+                    </ul>
+                    <a href="#" class="btn">Começar Grátis Agora</a>
+                    <a href="#" class="btn btn-secondary">Ver Demonstração</a>
+                </div>
+            </div>
+
+            <!-- DIGISTORE EMAIL -->
+            <div class="saas-card">
+                <div class="saas-header">
+                    <div class="saas-icon">✉️</div>
+                    <h2 class="saas-title">DIGISTORE EMAIL</h2>
+                    <p class="saas-subtitle">Email Marketing Inteligente</p>
+                </div>
+                <div class="saas-body">
+                    <div class="pricing">
+                        <div class="free-trial">✨ PLANO GRATUITO</div>
+                        <div class="price-tag">R$ 0</div>
+                        <div class="price-period">Até 500 contatos</div>
+                    </div>
+                    <p class="saas-description">
+                        Envie campanhas profissionais de email marketing. Automatize sequências e aumente suas conversões.
+                    </p>
+                    <ul class="features-list">
+                        <li>Até 500 contatos grátis</li>
+                        <li>Templates profissionais</li>
+                        <li>Automações básicas</li>
+                        <li>Segmentação de listas</li>
+                        <li>Análise de abertura e cliques</li>
+                        <li>Formulários de captura</li>
+                        <li>Suporte por email</li>
+                    </ul>
+                    <a href="#" class="btn">Criar Conta Grátis</a>
+                    <a href="#" class="btn btn-secondary">Ver Planos Pagos</a>
+                </div>
+            </div>
+
+            <!-- DIGISTORE LANDING -->
+            <div class="saas-card">
+                <div class="saas-header">
+                    <div class="saas-icon">🌐</div>
+                    <h2 class="saas-title">DIGISTORE LANDING</h2>
+                    <p class="saas-subtitle">Criador de Landing Pages</p>
+                </div>
+                <div class="saas-body">
+                    <div class="pricing">
+                        <div class="free-trial">✨ SEMPRE GRÁTIS</div>
+                        <div class="price-tag">R$ 0</div>
+                        <div class="price-period">Até 3 páginas</div>
+                    </div>
+                    <p class="saas-description">
+                        Crie landing pages profissionais em minutos, sem precisar saber programar. Templates otimizados para conversão.
+                    </p>
+                    <ul class="features-list">
+                        <li>Até 3 landing pages grátis</li>
+                        <li>20+ templates prontos</li>
+                        <li>Editor visual simples</li>
+                        <li>Responsivo (mobile/desktop)</li>
+                        <li>Formulários integrados</li>
+                        <li>Hospedagem inclusa</li>
+                        <li>SSL gratuito (HTTPS)</li>
+                    </ul>
+                    <a href="#" class="btn">Criar Minha Página</a>
+                    <a href="#" class="btn btn-secondary">Ver Templates</a>
+                </div>
+            </div>
+
+            <!-- DIGISTORE ANALYTICS -->
+            <div class="saas-card">
+                <div class="saas-header">
+                    <div class="saas-icon">📈</div>
+                    <h2 class="saas-title">DIGISTORE ANALYTICS</h2>
+                    <p class="saas-subtitle">Análise de Dados</p>
+                </div>
+                <div class="saas-body">
+                    <div class="pricing">
+                        <div class="free-trial">🔒 EM BREVE</div>
+                        <div class="price-tag">R$ 0</div>
+                        <div class="price-period">Pré-lançamento</div>
+                    </div>
+                    <p class="saas-description">
+                        Acompanhe todas as métricas do seu negócio digital em um dashboard intuitivo. Tome decisões baseadas em dados.
+                    </p>
+                    <ul class="features-list">
+                        <li>Dashboard personalizável</li>
+                        <li>Relatórios automáticos</li>
+                        <li>Métricas em tempo real</li>
+                        <li>Integração com Google Analytics</li>
+                        <li>Gráficos interativos</li>
+                        <li>Exportação de dados</li>
+                        <li>Alertas personalizados</li>
+                    </ul>
+                    <a href="#" class="btn">Entrar na Lista de Espera</a>
+                    <a href="#" class="btn btn-secondary">Saiba Mais</a>
+                </div>
+            </div>
+
+            <!-- DIGISTORE ACADEMY -->
+            <div class="saas-card">
+                <div class="saas-header">
+                    <div class="saas-icon">🎯</div>
+                    <h2 class="saas-title">DIGISTORE ACADEMY</h2>
+                    <p class="saas-subtitle">Plataforma de Cursos</p>
+                </div>
+                <div class="saas-body">
+                    <div class="pricing">
+                        <div class="free-trial">🔒 EM DESENVOLVIMENTO</div>
+                        <div class="price-tag">R$ 0</div>
+                        <div class="price-period">Lançamento em breve</div>
+                    </div>
+                    <p class="saas-description">
+                        Crie e venda seus próprios cursos online. Plataforma completa com área de membros, certificados e pagamentos.
+                    </p>
+                    <ul class="features-list">
+                        <li>Upload ilimitado de vídeos</li>
+                        <li>Área de membros exclusiva</li>
+                        <li>Certificados automáticos</li>
+                        <li>Gamificação</li>
+                        <li>Quiz e avaliações</li>
+                        <li>Pagamento integrado</li>
+                        <li>Suporte a lives</li>
+                    </ul>
+                    <a href="#" class="btn">Avisar Quando Lançar</a>
+                    <a href="#" class="btn btn-secondary">Ver Prévia</a>
+                </div>
+            </div>
+
+            <!-- PACOTE COMPLETO -->
+            <div class="saas-card" style="border: 3px solid var(--accent-orange);">
+                <div class="saas-header" style="background: linear-gradient(135deg, var(--accent-orange), #DC2626);">
+                    <div class="saas-icon">🎁</div>
+                    <h2 class="saas-title">PACOTE COMPLETO</h2>
+                    <p class="saas-subtitle">Todas as Ferramentas</p>
+                </div>
+                <div class="saas-body">
+                    <div class="pricing">
+                        <div class="free-trial">🔥 OFERTA ESPECIAL</div>
+                        <div class="price-tag">GRÁTIS</div>
+                        <div class="price-period">Durante a fase Beta</div>
+                    </div>
+                    <p class="saas-description">
+                        Acesso completo a TODAS as ferramentas DIGISTORE. Seja um dos primeiros usuários e ganhe acesso vitalício gratuito!
+                    </p>
+                    <ul class="features-list">
+                        <li>DIGISTORE CRM (ilimitado)</li>
+                        <li>DIGISTORE EMAIL (até 2.000 contatos)</li>
+                        <li>DIGISTORE LANDING (ilimitado)</li>
+                        <li>DIGISTORE ANALYTICS (quando lançar)</li>
+                        <li>DIGISTORE ACADEMY (quando lançar)</li>
+                        <li>Suporte prioritário</li>
+                        <li>Acesso vitalício grátis</li>
+                    </ul>
+                    <a href="#" class="btn">Garantir Meu Acesso Grátis</a>
+                    <a href="#" class="btn btn-secondary">Apenas 100 Vagas!</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="comparison">
+        <h2>🤔 Por Que Escolher DIGISTORE?</h2>
+        <div style="max-width: 800px; margin: 0 auto; text-align: center; padding: 40px; background: var(--white); border-radius: 15px;">
+            <p style="font-size: 18px; color: var(--gray); line-height: 1.8; margin-bottom: 30px;">
+                Estamos em fase BETA e oferecendo acesso GRATUITO para os primeiros usuários. 
+                Ajude-nos a melhorar nossas ferramentas e ganhe acesso vitalício sem pagar nada!
+            </p>
+            <p style="font-size: 16px; color: var(--dark); font-weight: 600;">
+                ✅ Sem cartão de crédito<br>
+                ✅ Sem compromisso<br>
+                ✅ Cancele quando quiser<br>
+                ✅ 100% Gratuito durante o Beta
+            </p>
+        </div>
+    </div>
+</body>
+</html>

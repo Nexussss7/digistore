@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout - DIGISTORE</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://js.stripe.com/v3/"></script>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root {
+            --primary-blue: #2563EB;
+            --primary-purple: #7C3AED;
+            --accent-orange: #F97316;
+            --dark: #1F2937;
+            --gray: #6B7280;
+            --light-gray: #F3F4F6;
+            --white: #FFFFFF;
+        }
+        body { font-family: 'Inter', sans-serif; background: var(--light-gray); color: var(--dark); }
+        .container { max-width: 1200px; margin: 0 auto; padding: 40px 20px; }
+        .checkout-grid { display: grid; grid-template-columns: 1fr 400px; gap: 30px; }
+        .checkout-section { background: var(--white); padding: 30px; border-radius: 15px; box-shadow: 0 5px 20px rgba(0,0,0,0.08); }
+        h1 { font-size: 32px; margin-bottom: 10px; color: var(--dark); }
+        h2 { font-size: 24px; margin-bottom: 20px; color: var(--dark); border-bottom: 2px solid var(--light-gray); padding-bottom: 10px; }
+        .form-group { margin-bottom: 20px; }
+        label { display: block; margin-bottom: 8px; font-weight: 600; color: var(--dark); }
+        input, select { width: 100%; padding: 12px; border: 2px solid var(--light-gray); border-radius: 8px; font-size: 16px; transition: border 0.3s; }
+        input:focus, select:focus { outline: none; border-color: var(--primary-blue); }
+        .product-summary { background: var(--light-gray); padding: 20px; border-radius: 10px; margin-bottom: 20px; }
+        .product-item { display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px; }
+        .product-name { font-weight: 600; }
+        .product-price { font-size: 18px; color: var(--accent-orange); font-weight: 700; }
+        .total { display: flex; justify-content: space-between; padding-top: 15px; border-top: 2px solid var(--white); margin-top: 15px; font-size: 20px; font-weight: 800; }
+        .btn { width: 100%; padding: 18px; background: var(--accent-orange); color: var(--white); border: none; border-radius: 50px; font-size: 18px; font-weight: 700; cursor: pointer; transition: all 0.3s; }
+        .btn:hover { background: #EA580C; transform: translateY(-2px); box-shadow: 0 10px 25px rgba(249, 115, 22, 0.3); }
+        .btn:disabled { background: var(--gray); cursor: not-allowed; transform: none; }
+        .security-badge { text-align: center; margin-top: 20px; color: var(--gray); font-size: 14px; }
+        .security-badge svg { width: 20px; height: 20px; vertical-align: middle; margin-right: 5px; }
+        .guarantee { background: #ECFDF5; border: 2px solid #10B981; padding: 15px; border-radius: 10px; margin-top: 20px; text-align: center; }
+        .guarantee h3 { color: #10B981; margin-bottom: 5px; }
+        .payment-methods { display: flex; gap: 10px; justify-content: center; margin-top: 15px; opacity: 0.6; }
+        .payment-methods img { height: 30px; }
+        #card-element { padding: 12px; border: 2px solid var(--light-gray); border-radius: 8px; }
+        .error-message { color: #DC2626; font-size: 14px; margin-top: 10px; display: none; }
+        .success-message { background: #ECFDF5; border: 2px solid #10B981; color: #10B981; padding: 20px; border-radius: 10px; text-align: center; display: none; }
+        @media (max-width: 968px) { .checkout-grid { grid-template-columns: 1fr; } }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🛍️ Finalizar Compra</h1>
+        <p style="color: var(--gray); margin-bottom: 30px;">Complete seus dados para receber o produto</p>
+
+        <div class="checkout-grid">
+            <!-- FORMULÁRIO -->
+            <div class="checkout-section">
+                <form id="checkout-form">
+                    <h2>1. Informações Pessoais</h2>
+                    
+                    <div class="form-group">
+                        <label for="name">Nome Completo *</label>
+                        <input type="text" id="name" name="name" required placeholder="Seu nome">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">Email *</label>
+                        <input type="email" id="email" name="email" required placeholder="seu@email.com">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="phone">Telefone/WhatsApp</label>
+                        <input type="tel" id="phone" name="phone" placeholder="(00) 00000-0000">
+                    </div>
+
+                    <h2 style="margin-top: 30px;">2. Pagamento</h2>
+                    
+                    <div class="form-group">
+                        <label>Cartão de Crédito/Débito</label>
+                        <div id="card-element"></div>
+                        <div id="card-errors" class="error-message"></div>
+                    </div>
+
+                    <div class="guarantee">
+                        <h3>🛡️ Garantia de 7 Dias</h3>
+                        <p style="font-size: 14px; color: var(--dark);">Se não ficar satisfeito, devolvemos 100% do seu dinheiro</p>
+                    </div>
+
+                    <button type="submit" id="submit-button" class="btn">
+                        🔒 Finalizar Compra Segura
+                    </button>
+
+                    <div id="success-message" class="success-message">
+                        <h2>✅ Compra Realizada com Sucesso!</h2>
+                        <p>Enviamos o produto para seu email.</p>
+                        <p style="margin-top: 10px;">Verifique sua caixa de entrada e spam.</p>
+                    </div>
+
+                    <div class="security-badge">
+                        🔒 Pagamento 100% seguro e criptografado via Stripe
+                    </div>
+
+                    <div class="payment-methods">
+                        <span style="font-size: 12px; color: var(--gray);">Aceitamos:</span>
+                        <span>💳 Visa</span>
+                        <span>💳 Mastercard</span>
+                        <span>💳 Amex</span>
+                        <span>💳 Elo</span>
+                    </div>
+                </form>
+            </div>
+
+            <!-- RESUMO DO PEDIDO -->
+            <div>
+                <div class="checkout-section">
+                    <h2>Resumo do Pedido</h2>
+                    
+                    <div class="product-summary">
+                        <div class="product-item">
+                            <div>
+                                <div class="product-name" id="product-name">Marketing Digital para Iniciantes</div>
+                                <div style="font-size: 14px; color: var(--gray);">Ebook Digital (PDF)</div>
+                            </div>
+                            <div class="product-price" id="product-price">R$ 27,00</div>
+                        </div>
+                    </div>
+
+                    <div class="total">
+                        <span>Total:</span>
+                        <span style="color: var(--accent-orange);" id="total-price">R$ 27,00</span>
+                    </div>
+
+                    <div style="margin-top: 20px; padding: 15px; background: var(--light-gray); border-radius: 10px;">
+                        <h3 style="font-size: 16px; margin-bottom: 10px;">✨ O que você vai receber:</h3>
+                        <ul style="list-style: none; font-size: 14px; color: var(--gray);">
+                            <li style="margin-bottom: 8px;">✅ Acesso imediato por email</li>
+                            <li style="margin-bottom: 8px;">✅ Ebook em PDF (120 páginas)</li>
+                            <li style="margin-bottom: 8px;">✅ Templates bônus</li>
+                            <li style="margin-bottom: 8px;">✅ Suporte por email</li>
+                            <li style="margin-bottom: 8px;">✅ Atualizações gratuitas</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="checkout-section" style="margin-top: 20px; text-align: center;">
+                    <h3 style="font-size: 18px; margin-bottom: 15px;">🔒 Compra Segura</h3>
+                    <p style="font-size: 14px; color: var(--gray); line-height: 1.6;">
+                        Seus dados estão protegidos com criptografia SSL de 256 bits. 
+                        Não armazenamos informações de cartão de crédito.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // CONFIGURAÇÃO DO STRIPE
+        // IMPORTANTE: Substitua 'pk_test_...' pela sua chave pública do Stripe
+        const stripe = Stripe('pk_test_SUA_CHAVE_PUBLICA_AQUI');
+        const elements = stripe.elements();
+        
+        // Estilo do campo de cartão
+        const cardElement = elements.create('card', {
+            style: {
+                base: {
+                    fontSize: '16px',
+                    color: '#1F2937',
+                    '::placeholder': {
+                        color: '#6B7280',
+                    },
+                },
+            },
+        });
+        
+        cardElement.mount('#card-element');
+
+        // Mostrar erros de validação
+        cardElement.on('change', function(event) {
+            const displayError = document.getElementById('card-errors');
+            if (event.error) {
+                displayError.textContent = event.error.message;
+                displayError.style.display = 'block';
+            } else {
+                displayError.textContent = '';
+                displayError.style.display = 'none';
+            }
+        });
+
+        // Processar pagamento
+        const form = document.getElementById('checkout-form');
+        const submitButton = document.getElementById('submit-button');
+        
+        form.addEventListener('submit', async function(event) {
+            event.preventDefault();
+            
+            submitButton.disabled = true;
+            submitButton.textContent = '⏳ Processando...';
+
+            // Obter dados do formulário
+            const name = document.getElementById('name').value;
+            const email = document.getElementById('email').value;
+            const phone = document.getElementById('phone').value;
+
+            // MODO DEMO - Simular pagamento bem-sucedido
+            // Em produção, você precisará criar um PaymentIntent no backend
+            
+            // Simulação de processamento
+            setTimeout(function() {
+                // Esconder formulário
+                form.style.display = 'none';
+                
+                // Mostrar mensagem de sucesso
+                document.getElementById('success-message').style.display = 'block';
+                
+                // Enviar dados para o backend (implementar depois)
+                console.log('Dados da compra:', {
+                    name: name,
+                    email: email,
+                    phone: phone,
+                    product: document.getElementById('product-name').textContent,
+                    price: document.getElementById('product-price').textContent
+                });
+                
+                // Redirecionar após 3 segundos
+                setTimeout(function() {
+                    window.location.href = 'obrigado.html';
+                }, 3000);
+            }, 2000);
+
+            /* 
+            // CÓDIGO REAL PARA PRODUÇÃO:
+            // Criar PaymentIntent no seu backend
+            const response = await fetch('/create-payment-intent', {
+                method: 'POST',
+                headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify({
+                    name: name,
+                    email: email,
+                    phone: phone,
+                    amount: 2700 // R$ 27,00 em centavos
+                })
+            });
+            
+            const {clientSecret} = await response.json();
+            
+            // Confirmar pagamento
+            const {error, paymentIntent} = await stripe.confirmCardPayment(clientSecret, {
+                payment_method: {
+                    card: cardElement,
+                    billing_details: {
+                        name: name,
+                        email: email,
+                        phone: phone
+                    }
+                }
+            });
+            
+            if (error) {
+                document.getElementById('card-errors').textContent = error.message;
+                document.getElementById('card-errors').style.display = 'block';
+                submitButton.disabled = false;
+                submitButton.textContent = '🔒 Finalizar Compra Segura';
+            } else {
+                // Pagamento bem-sucedido
+                form.style.display = 'none';
+                document.getElementById('success-message').style.display = 'block';
+                
+                setTimeout(function() {
+                    window.location.href = 'obrigado.html';
+                }, 3000);
+            }
+            */
+        });
+
+        // Pegar parâmetros da URL (produto selecionado)
+        const urlParams = new URLSearchParams(window.location.search);
+        const productId = urlParams.get('product');
+        
+        // Produtos disponíveis
+        const products = {
+            'marketing-digital': {
+                name: 'Marketing Digital para Iniciantes',
+                price: 'R$ 27,00',
+                amount: 2700
+            },
+            'criar-ebooks': {
+                name: 'Como Criar e Vender Ebooks',
+                price: 'R$ 37,00',
+                amount: 3700
+            },
+            'produtividade': {
+                name: 'Produtividade Extrema',
+                price: 'R$ 19,90',
+                amount: 1990
+            },
+            'financas': {
+                name: 'Finanças Pessoais - Do Zero à Liberdade',
+                price: 'R$ 29,90',
+                amount: 2990
+            },
+            'instagram': {
+                name: 'Instagram para Negócios - Guia 2026',
+                price: 'R$ 24,90',
+                amount: 2490
+            }
+        };
+        
+        // Atualizar informações do produto
+        if (productId && products[productId]) {
+            document.getElementById('product-name').textContent = products[productId].name;
+            document.getElementById('product-price').textContent = products[productId].price;
+            document.getElementById('total-price').textContent = products[productId].price;
+        }
+    </script>
+</body>
+</html>

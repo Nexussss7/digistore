@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FAQ - VENDEXA</title>
+    <style>
+        body { font-family: Arial, sans-serif; max-width: 800px; margin: 0 auto; padding: 20px; }
+        .faq-item { background: #f9f9f9; padding: 20px; margin: 10px 0; border-radius: 8px; cursor: pointer; }
+        .faq-question { font-weight: bold; color: #667eea; }
+        .faq-answer { margin-top: 10px; display: none; }
+        .faq-item.active .faq-answer { display: block; }
+        .search-box { width: 100%; padding: 15px; margin-bottom: 20px; border: 2px solid #667eea; border-radius: 8px; font-size: 16px; }
+    </style>
+</head>
+<body>
+    <h1>❓ Perguntas Frequentes</h1>
+    <input type="text" class="search-box" placeholder="Buscar perguntas..." onkeyup="searchFAQ(this.value)">
+    
+    <div class="faq-list">
+        <div class="faq-item" onclick="this.classList.toggle('active')">
+            <div class="faq-question">O VENDEXA é realmente gratuito?</div>
+            <div class="faq-answer">Sim! Oferecemos um plano gratuito com funcionalidades básicas e 14 dias de teste grátis do plano premium.</div>
+        </div>
+        
+        <div class="faq-item" onclick="this.classList.toggle('active')">
+            <div class="faq-question">Como funciona a integração com WhatsApp?</div>
+            <div class="faq-answer">Conecte sua conta WhatsApp Business e automatize respostas, follow-ups e muito mais.</div>
+        </div>
+        
+        <div class="faq-item" onclick="this.classList.toggle('active')">
+            <div class="faq-question">Posso importar meus leads existentes?</div>
+            <div class="faq-answer">Sim! Suportamos importação em massa via CSV, Excel e integrações diretas com outros CRMs.</div>
+        </div>
+        
+        <div class="faq-item" onclick="this.classList.toggle('active')">
+            <div class="faq-question">A IA realmente funciona?</div>
+            <div class="faq-answer">Sim! Nossa IA classifica leads, sugere ações, detecta intenções de compra e muito mais.</div>
+        </div>
+        
+        <div class="faq-item" onclick="this.classList.toggle('active')">
+            <div class="faq-question">Preciso de cartão de crédito para testar?</div>
+            <div class="faq-answer">Não! O teste grátis não requer cartão de crédito.</div>
+        </div>
+        
+        <div class="faq-item" onclick="this.classList.toggle('active')">
+            <div class="faq-question">Como funciona o suporte?</div>
+            <div class="faq-answer">Oferecemos suporte por email, chat e telefone de segunda a sexta, das 9h às 18h.</div>
+        </div>
+    </div>
+    
+    <script>
+        function searchFAQ(query) {
+            const items = document.querySelectorAll('.faq-item');
+            query = query.toLowerCase();
+            
+            items.forEach(item => {
+                const text = item.textContent.toLowerCase();
+                item.style.display = text.includes(query) ? 'block' : 'none';
+            });
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Obrigado pela Compra! - DIGISTORE</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root {
+            --primary-blue: #2563EB;
+            --primary-purple: #7C3AED;
+            --accent-orange: #F97316;
+            --dark: #1F2937;
+            --gray: #6B7280;
+            --light-gray: #F3F4F6;
+            --white: #FFFFFF;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, var(--primary-blue), var(--primary-purple));
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        .success-container {
+            background: var(--white);
+            max-width: 600px;
+            padding: 60px 40px;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            text-align: center;
+        }
+        .success-icon {
+            font-size: 80px;
+            margin-bottom: 20px;
+            animation: bounce 1s ease;
+        }
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+        h1 {
+            font-size: 36px;
+            color: var(--dark);
+            margin-bottom: 15px;
+        }
+        p {
+            font-size: 18px;
+            color: var(--gray);
+            line-height: 1.8;
+            margin-bottom: 15px;
+        }
+        .email-highlight {
+            background: var(--light-gray);
+            padding: 20px;
+            border-radius: 10px;
+            margin: 30px 0;
+        }
+        .email-highlight strong {
+            color: var(--primary-blue);
+            font-size: 20px;
+        }
+        .next-steps {
+            text-align: left;
+            background: var(--light-gray);
+            padding: 25px;
+            border-radius: 10px;
+            margin: 30px 0;
+        }
+        .next-steps h2 {
+            font-size: 20px;
+            margin-bottom: 15px;
+            color: var(--dark);
+        }
+        .next-steps ol {
+            margin-left: 20px;
+        }
+        .next-steps li {
+            margin-bottom: 10px;
+            color: var(--gray);
+        }
+        .btn {
+            display: inline-block;
+            padding: 16px 40px;
+            background: var(--accent-orange);
+            color: var(--white);
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 18px;
+            margin: 10px;
+            transition: all 0.3s;
+        }
+        .btn:hover {
+            background: #EA580C;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(249, 115, 22, 0.3);
+        }
+        .btn-secondary {
+            background: var(--white);
+            color: var(--primary-blue);
+            border: 2px solid var(--primary-blue);
+        }
+        .btn-secondary:hover {
+            background: var(--primary-blue);
+            color: var(--white);
+        }
+        .support {
+            margin-top: 30px;
+            padding-top: 30px;
+            border-top: 2px solid var(--light-gray);
+        }
+        .support p {
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+    <div class="success-container">
+        <div class="success-icon">✅</div>
+        <h1>Compra Realizada com Sucesso!</h1>
+        <p>Parabéns! Sua compra foi processada e você já pode acessar seu produto.</p>
+
+        <div class="email-highlight">
+            <p>📧 Enviamos o produto para:</p>
+            <strong id="customer-email">seu@email.com</strong>
+            <p style="font-size: 14px; margin-top: 10px; color: var(--gray);">
+                Verifique sua caixa de entrada e a pasta de spam
+            </p>
+        </div>
+
+        <div class="next-steps">
+            <h2>🚀 Próximos Passos:</h2>
+            <ol>
+                <li>Verifique seu email (pode levar até 5 minutos)</li>
+                <li>Baixe o ebook em PDF</li>
+                <li>Comece a aplicar as estratégias</li>
+                <li>Entre em contato se tiver dúvidas</li>
+            </ol>
+        </div>
+
+        <div style="margin: 30px 0;">
+            <a href="produtos-ebooks.html" class="btn">Ver Mais Produtos</a>
+            <a href="index.html" class="btn btn-secondary">Voltar ao Início</a>
+        </div>
+
+        <div class="support">
+            <p><strong>Precisa de ajuda?</strong></p>
+            <p>Entre em contato: <a href="mailto:suporte@digistore.com" style="color: var(--primary-blue);">suporte@digistore.com</a></p>
+            <p style="margin-top: 15px;">
+                🛡️ <strong>Lembre-se:</strong> Você tem 7 dias de garantia incondicional!
+            </p>
+        </div>
+    </div>
+
+    <script>
+        // Pegar email da URL ou localStorage
+        const urlParams = new URLSearchParams(window.location.search);
+        const email = urlParams.get('email') || localStorage.getItem('customerEmail') || 'seu@email.com';
+        document.getElementById('customer-email').textContent = email;
+    </script>
+</body>
+</html>
